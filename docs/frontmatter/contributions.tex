@@ -1,0 +1,37 @@
+\section*{Deklarasi Kontribusi Anggota}
+\addcontentsline{toc}{section}{Deklarasi Kontribusi Anggota}
+
+\begin{tabularx}{\textwidth}{@{}p{0.2\textwidth}p{0.14\textwidth}Xr@{}}
+  \toprule
+  \textbf{Nama} & \textbf{NIM} & \textbf{Kontribusi} & \textbf{Proporsi} \\
+  \midrule
+  \NamaSatu & \NIMSatu & \ISI{uraian} & \ISI{\%} \\
+  \NamaDua & \NIMDua & \ISI{uraian} & \ISI{\%} \\
+  \NamaTiga & \NIMTiga & \ISI{uraian} & \ISI{\%} \\
+  \NamaEmpat & \NIMEmpat & \ISI{uraian} & \ISI{\%} \\
+  \NamaLima & \NIMLima & \ISI{uraian} & \ISI{\%} \\
+  \bottomrule
+\end{tabularx}
+
+Seluruh anggota menyetujui isi deklarasi ini. \ISI{tanda tangan atau konfirmasi tiap anggota}
+
+\section*{Deklarasi Penggunaan AI Generatif}
+\addcontentsline{toc}{section}{Deklarasi Penggunaan AI Generatif}
+
+\textbf{Tool:} Claude Code (Anthropic), model Claude Sonnet 5.5.
+
+\begin{tabularx}{\textwidth}{@{}p{0.3\textwidth}p{0.2\textwidth}X@{}}
+  \toprule
+  \textbf{Bagian} & \textbf{Bantuan AI} & \textbf{Verifikasi oleh kelompok} \\
+  \midrule
+  Kode rangkaian Grover dan simulasi Statevector (\texttt{grover\_lib.py}, \texttt{01\_simulasi.py}) & Penulisan kode & Simulasi dicocokkan dengan rumus $\sin^2((2k+1)\theta_0)$ (selisih $<10^{-9}$); kode dibaca dan dijalankan ulang \\
+  Verifikasi numerik analitik (\texttt{02\_analitik\_check.py}) & Penulisan kode & Dicocokkan dengan penurunan kelompok \\
+  Skrip eksekusi dan analisis (\texttt{03}, \texttt{04}) & Penulisan kode, debugging & Diuji dengan backend palsu; satu rangkaian dihitung ulang manual \\
+  Skrip tambahan (\texttt{05}--\texttt{07}: analisis P2, gambar, tabel \LaTeX) dan opsi \texttt{--recover} & Penulisan kode & Angka tabel dicocokkan dengan keluaran \texttt{04\_analisis.py} dan berkas \texttt{data/} \\
+  Draf kerangka, konversi ke \LaTeX, dan penulisan bab Hasil, Analisis, Kesimpulan & Penulisan draf & Dibaca, diturunkan ulang, dan disunting kelompok; setiap angka ditelusuri ke \texttt{data/} \\
+  Notebook \texttt{notebook/grover.ipynb} dan template laporan Google Docs & Penulisan kode dan kerangka dokumen & Notebook dijalankan penuh; angka dicocokkan dengan tabel laporan \\
+  Menjalankan eksekusi ke QPU & Menjalankan perintah atas persetujuan pengguna & Job ID dan usage dicocokkan dengan dasbor IBM dan \texttt{log\_eksekusi.csv} \\
+  Data eksperimen & \textbf{Tidak ada} & Seluruh counts berasal dari job IBM (job ID di log) \\
+  \bottomrule
+\end{tabularx}
+\clearpage

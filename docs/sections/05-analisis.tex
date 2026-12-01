@@ -1,0 +1,121 @@
+\section{Analisis dan Diskusi}
+\label{sec:analisis}
+
+\subsection{Jawaban atas Pertanyaan Modul}
+
+\paragraph{1. $N=8$ dibanding $N=4$.}
+Rata-rata $P_{\text{sukses}}$ untuk $N=4$ adalah 0,929 ($\pm0{,}006$ SE), sedangkan
+untuk $N=8$ hanya 0,591--0,685 (Tabel~\ref{tab:ringkasan}). Rangkaian $N=4$
+memakai 2 CZ, sedangkan $N=8$ memakai 24 CZ ($k=1$) dan 48 CZ ($k=2$)
+(Tabel~\ref{tab:transpilasi}), karena CCZ harus diuraikan. TVD terhadap simulasi
+juga lebih besar: 0,059--0,081 untuk $N=4$ dan 0,159--0,262 untuk $N=8$.
+Penurunan sejalan dengan bertambahnya gerbang 2-qubit. Satu CCZ pada dekomposisi
+standar memerlukan 6 CZ; $k=1$ memuat dua CCZ (oracle dan diffuser), sehingga
+tanpa routing diharapkan 12 CZ, sedangkan hasil transpilasi memuat 24 (dan 48
+untuk $k=2$ yang memuat empat CCZ). Qubit hanya terhubung sebagai rantai
+(Gambar~\ref{fig:layout}), sehingga selisih ini diduga berasal dari routing
+(SWAP, yang terurai menjadi CZ pada basis ini) dan dekomposisi transpiler;
+dugaan ini tidak diuji lebih jauh pada kerja ini.
+
+\paragraph{2. Apakah $k=2$ lebih baik daripada $k=1$ untuk $N=8$?}
+Pada G5--G8: ya. G6 ($0{,}685$) di atas G5 ($0{,}591$) dengan selisih $0{,}094$
+(SE gabungan $0{,}024$) dan G8 ($0{,}683$) di atas G7 ($0{,}622$) dengan selisih
+$0{,}061$ (SE gabungan $0{,}005$); keduanya $>2\,SE$. Namun kenaikan itu jauh
+lebih kecil daripada yang diramalkan ideal ($0{,}781\to0{,}945$). Pada P2,
+$k=2$ ($0{,}690$) praktis sama dengan $k=1$ rep 2--5 ($0{,}690$), sehingga
+keunggulan $k=2$ atas $k=1$ \emph{bergantung pada batch} dan tidak kokoh
+(lihat butir 5). Dugaan ``rangkaian dua kali lebih dalam'' didukung data:
+faktor reduksi $\lambda$ turun dari 0,86 ($k=1$, 24 CZ) ke 0,69 ($k=2$, 48 CZ),
+0,62 ($k=3$, 72 CZ), dan 0,51 ($k=4$, 96 CZ) (Tabel~\ref{tab:model}). Regresi
+$\ln\lambda$ terhadap $n_{CZ}$ memberi galat efektif sekitar 0,71\% per CZ. Nilai
+$\lambda$ untuk G6 dan G8 (0,68) cocok dengan P2 $k=2$ (0,69), yang menunjukkan
+hasil $k=2$ dapat direproduksi.
+
+\paragraph{3. Target 010 dibanding 111.}
+Untuk $k=1$: G7 (010) $0{,}622$ dan G5 (111) $0{,}591$, selisih $0{,}031$ lebih
+kecil dari $2\,SE=0{,}048$ (SE gabungan). Untuk $k=2$: G8 $0{,}683$ dan G6 $0{,}685$, selisih
+$0{,}002$. Jadi perbedaan 010 vs 111 \emph{tidak signifikan}; tambahan
+gerbang X (satu X pada G7, dua pada G8, dibanding G5/G6) tidak
+menunjukkan efek yang bisa dibedakan dari fluktuasi. Perbandingan ini
+dikacaukan oleh qubit fisik yang berbeda: G5 berjalan pada qubit 141--143
+sedangkan G7 pada 69--71 (Tabel~\ref{tab:transpilasi}), sehingga tidak dapat
+dipisahkan dari perbedaan kualitas qubit.
+
+\paragraph{4. Kesimpulan per konfigurasi.}
+Seluruh konfigurasi G1--G8 \emph{melampaui klasik} ($P>(k+1)/N$ dengan selisih
+$>2\,SE$): G1--G4 ($\approx0{,}92$--$0{,}94$ lawan $0{,}5$) dan G5--G8
+($0{,}59$--$0{,}69$ lawan $0{,}25$ untuk $k=1$ dan $0{,}375$ untuk $k=2$).
+Pada P2: $k=1,2$ melampaui klasik; $k=3$ ($0{,}252$) lebih baik daripada acak
+tetapi belum melampaui klasik ($0{,}5$); $k=0$ tidak berbeda dari acak. Untuk
+$k=4$ ($0{,}067$) hasil di bawah $1/8$, tetapi ini bukan kegagalan yang
+mengejutkan: nilai ideal $k=4$ sendiri hanya 0,012, dan derau menarik
+distribusi ke arah seragam (0,125), sehingga nilai terukur berada \emph{di antara}
+ideal dan acak, sesuai $\lambda\approx0{,}5$. Semua perbandingan ini dalam jumlah
+query, bukan waktu, dan tidak menunjukkan keunggulan kuantum praktis untuk $N\le8$.
+
+\paragraph{5. $SD$ antar-repetisi vs $\sigma_{\text{shot}}$.}
+Untuk G6--G8 $SD$ ($0{,}009$--$0{,}010$) sebanding dengan $\sigma_{\text{shot}}$
+($0{,}007$--$0{,}008$), jadi variasinya hampir murni statistik shot. Untuk G1--G4
+$SD$ ($0{,}011$--$0{,}015$) sekitar tiga kali $\sigma_{\text{shot}}$ ($0{,}004$),
+dan untuk G5 $SD$ ($0{,}054$) tujuh kali $\sigma_{\text{shot}}$ ($0{,}008$): ada
+variasi antar-repetisi di luar statistik shot. Rep 1 pada G1--G4 lebih rendah
+(0,906 vs 0,931--0,936 rata-rata N=4), dan G5 berpindah antara dua tingkat
+(Tabel~\ref{tab:waktu}): $0{,}688$ pada 10:54, sekitar $0{,}56$--$0{,}58$ pada
+10:56--11:00, lalu kembali $\approx0{,}69$ pada 11:02--11:04. Pada ketiga
+tingkatan itu rangkaian logis, jumlah CZ (24), dan qubit fisik sama, dan snapshot
+kalibrasi identik pada semua repetisi, sehingga \emph{kalibrasi yang tercatat tidak
+menjelaskan perpindahan ini}. Data hanya memperlihatkan bahwa kualitas pada
+qubit 141--143 berubah dalam hitungan menit; penyebabnya (misalnya
+fluktuasi fisik pada salah satu qubit) tidak dapat ditentukan dari data
+yang ada dan tidak diklaim. Ini juga menjelaskan mengapa G5 punya SE paling
+besar dan mengapa satu repetisi saja tidak cukup membuktikan apa pun.
+
+\paragraph{6. Pengayaan P2.}
+Kurva $P(k)$ mengikuti bentuk ideal secara kualitatif (naik pada $k=1,2$,
+turun pada $k=3,4$; Gambar~\ref{fig:p2}) tetapi puncaknya lebih rendah
+($\approx0{,}69$ dibanding $0{,}945$) dan bergeser: pada QPU $k=1$ dan $k=2$
+hampir sama, bukan $k=2$ yang jelas lebih tinggi. Pergeseran ini akibat derau
+yang makin kuat seiring $k$ ($\lambda$ turun monoton), bukan perubahan
+algoritma. Pada $k=0$ ($0{,}131$) hasilnya konsisten dengan tebakan acak
+($0{,}125$): rangkaian tanpa CZ hanya melihat galat pembacaan dan gerbang
+1-qubit.
+
+\subsection{Sumber Galat}
+\paragraph{Galat pembacaan (dipisahkan dari galat gerbang).} Dari
+Tabel~\ref{tab:kalibrasi}, galat pembacaan tiap qubit 0,3--2,4\%. Untuk tiga
+qubit pada G6--G8 jumlahnya sekitar 2,5\% (69: 1,61\%, 70: 0,49\%, 71: 0,44\%) dan pada
+G5 sekitar 2,8\% (141: 2,10\%, 142: 0,34\%, 143: 0,34\%), sehingga pembacaan hanya menyumbang beberapa persen dari
+kehilangan $P$ sebesar 16--26 poin persen pada $N=8$. Galat pembacaan tidak
+simetris: $P(0|1)$ umumnya lebih besar dari $P(1|0)$ (misalnya qubit 0: 4,49\% vs
+0,29\%), yang secara prinsip merugikan target dengan banyak bit 1 seperti 111;
+efek ini tidak dapat dipisahkan dari data pada kerja ini dan G5 vs G7 di atas
+tidak signifikan.
+
+\paragraph{Galat gerbang 2-qubit.} Galat CZ pada kalibrasi 0,18--0,40\% pada
+qubit $N=8$ dan 1,01\% pada pasangan (0,1) untuk $N=4$. Estimasi kasar
+$P_{\text{ideal}}\prod(1-\epsilon_{2q})\prod(1-\epsilon_{\text{ro}})$
+(\texttt{estimasi\_kalibrasi.json}, kalibrasi rep 1) memberi 0,944 untuk G1--G4
+(terukur 0,919--0,941, cocok), tetapi 0,726 (G5), 0,800 (G6), 0,708 (G7), 0,800 (G8)
+untuk $N=8$, sedangkan terukur 0,591, 0,685, 0,622, 0,683. Dengan demikian
+kehilangan akibat galat CZ dan pembacaan hanya menjelaskan sekitar 30--55\% dari
+kehilangan terukur pada $N=8$; galat efektif per CZ yang diturunkan dari data
+(0,71\%) sekitar dua hingga empat kali galat CZ dari kalibrasi. Selisihnya
+mungkin berasal dari galat gerbang 1-qubit, dekoherensi $T_1/T_2$ saat qubit
+menunggu pada rangkaian sedalam hingga 335 lapisan, dan crosstalk; \emph{kontribusi
+masing-masing tidak dapat dipisahkan dari data kalibrasi yang ada}, sehingga
+ini adalah hipotesis, bukan temuan.
+
+\paragraph{Konsistensi transpilasi.} Rangkaian logis yang sama (111, $k=1$)
+berjalan sebagai 21 CZ (job uji, P2 rep 1) maupun 24 CZ (G5, P2 rep 2--5)
+karena layout tersimpan tidak mereproduksi transpilasi persis. P2 $k=1$ rep 1
+(21 CZ) bernilai $0{,}567$, tetapi G5 pada waktu yang berdekatan dengan
+24 CZ juga bernilai $\approx0{,}56$, jadi perbedaan jumlah CZ tidak dapat
+dipisahkan dari fluktuasi waktu pada data ini.
+
+\paragraph{Batas klaim.} Perbandingan hanya dalam jumlah query, bukan waktu.
+Untuk $N\le8$ hasil tidak menunjukkan keunggulan kuantum praktis. Seluruh
+hasil berasal dari satu backend pada satu sesi (sekitar 15 menit, 10:51--11:05), sehingga
+variasi antar-hari dan antar-backend tidak diuji.
+
+\input{sections/gen_model}
+\input{sections/gen_waktu}

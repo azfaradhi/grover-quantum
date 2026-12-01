@@ -1,0 +1,62 @@
+{
+ "tag": "uji",
+ "job_id": "dc2gjh6q4uuc73a59pug",
+ "backend": "ibm_fez",
+ "shots": 200,
+ "waktu_kirim": "2026-11-24T10:51:31",
+ "qiskit": "2.6.2",
+ "qiskit_ibm_runtime": "0.52.1",
+ "usage_seconds": 0,
+ "transpiled": {
+  "G1": {
+   "depth": 12,
+   "ops": {
+    "rz": 12,
+    "sx": 6,
+    "cz": 2,
+    "measure": 2,
+    "barrier": 1
+   },
+   "n2q": 2,
+   "layout": [
+    0,
+    1
+   ]
+  },
+  "G5": {
+   "depth": 84,
+   "ops": {
+    "rz": 44,
+    "sx": 40,
+    "cz": 21,
+    "measure": 3,
+    "x": 1,
+    "barrier": 1
+   },
+   "n2q": 21,
+   "layout": [
+    142,
+    143,
+    141
+   ]
+  }
+ },
+ "counts_modul_q0_kiri": {
+  "G1": {
+   "00": 183,
+   "10": 12,
+   "01": 2,
+   "11": 3
+  },
+  "G5": {
+   "111": 139,
+   "011": 17,
+   "001": 6,
+   "010": 9,
+   "101": 10,
+   "100": 4,
+   "110": 12,
+   "000": 3
+  }
+ }
+}

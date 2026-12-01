@@ -1,0 +1,6 @@
+# data mentah disimpan apa adanya (tanpa konversi akhir baris)
+data/** -text
+*.pdf binary
+*.png binary
+*.docx binary
+*.qpy binary

@@ -1,0 +1,72 @@
+\section{Hasil}
+
+\subsection{Rangkaian dan Transpilasi}
+Gambar~\ref{fig:logis4} dan~\ref{fig:logis8} menunjukkan rangkaian G1--G8
+sebelum transpilasi. Gambar~\ref{fig:transp} menunjukkan contoh sesudah transpilasi
+(G1 dan G5, repetisi 1), dan Gambar~\ref{fig:layout} layout fisik beserta galat
+kalibrasi. Jumlah gerbang untuk seluruh rangkaian ada pada
+Tabel~\ref{tab:transpilasi}.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.49\textwidth}\centering G1 (00)\\\includegraphics[width=\textwidth]{assets/figures/diagram_G1_logis.png}\end{minipage}
+  \begin{minipage}{0.49\textwidth}\centering G2 (01)\\\includegraphics[width=\textwidth]{assets/figures/diagram_G2_logis.png}\end{minipage}\\[4pt]
+  \begin{minipage}{0.49\textwidth}\centering G3 (10)\\\includegraphics[width=\textwidth]{assets/figures/diagram_G3_logis.png}\end{minipage}
+  \begin{minipage}{0.49\textwidth}\centering G4 (11)\\\includegraphics[width=\textwidth]{assets/figures/diagram_G4_logis.png}\end{minipage}
+  \caption{Rangkaian logis G1--G4 ($N=4$, $k=1$), sebelum transpilasi.}
+  \label{fig:logis4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \small G5 (111, $k=1$)\\\includegraphics[width=0.5\textwidth]{assets/figures/diagram_G5_logis.png}\\[2pt]
+  G6 (111, $k=2$)\\\includegraphics[width=0.75\textwidth]{assets/figures/diagram_G6_logis.png}\\[2pt]
+  G7 (010, $k=1$)\\\includegraphics[width=0.5\textwidth]{assets/figures/diagram_G7_logis.png}\\[2pt]
+  G8 (010, $k=2$)\\\includegraphics[width=0.75\textwidth]{assets/figures/diagram_G8_logis.png}
+  \caption{Rangkaian logis G5--G8 ($N=8$), sebelum transpilasi (CCZ ditulis sebagai CZ tiga-qubit).}
+  \label{fig:logis8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \small G1 (2 CZ)\\\includegraphics[width=0.6\textwidth]{assets/figures/diagram_G1_transpilasi.png}\\[4pt]
+  G5 (24 CZ)\\\includegraphics[width=0.85\textwidth]{assets/figures/diagram_G5_transpilasi.png}
+  \caption{Contoh rangkaian pasca-transpilasi (repetisi 1) pada basis \texttt{cz}, \texttt{rz}, \texttt{sx}, \texttt{x}.}
+  \label{fig:transp}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{assets/figures/layout_fisik.png}
+  \caption{Layout fisik pada ibm\_fez dengan galat CZ dan galat pembacaan (RO) dari kalibrasi.}
+  \label{fig:layout}
+\end{figure}
+
+\input{sections/gen_transpilasi}
+
+\subsection{Peluang Sukses G1--G8}
+\input{sections/gen_ringkasan}
+
+\Figure{assets/figures/bar_sim_vs_exp.png}{Peluang sukses simulasi ideal dan eksperimen (rata-rata $\pm$ SD, 5 repetisi) beserta garis acuan acak dan klasik.}{0.8}
+
+\input{sections/gen_perrep}
+
+\subsection{Pengayaan P2: Pemindaian $k$}
+\input{sections/gen_p2}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{assets/figures/p2_scan.png}
+  \caption{Pemindaian $k$ untuk $N=8$, target 111: simulasi ideal, QPU (rata-rata $\pm$ SD, 5 repetisi), garis klasik, dan acak.}
+  \label{fig:p2}
+\end{figure}
+
+Kolom CZ pada Tabel~\ref{tab:p2} adalah transpilasi rep 2--5; rep 1 memakai
+transpilasi bebas dengan 21, 45, 69, dan 93 CZ untuk $k=1,\ldots,4$ (rangkaian
+$k=0$ tidak memerlukan CZ). Rata-rata pada tabel memakai kelima repetisi.
+
+\subsection{Data Kalibrasi}
+\input{sections/gen_kalibrasi}
+Snapshot kalibrasi yang sama (pembaruan terakhir 10:37) tercatat pada seluruh
+repetisi, yaitu sebelum job pertama dikirim (10:54). Pada rep 1 kalibrasi diambil
+saat pemulihan, namun penanda waktu pembaruannya sama dengan rep lain.

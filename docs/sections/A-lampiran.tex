@@ -1,0 +1,24 @@
+\section{Log Eksekusi, Counts, dan Kode}
+
+\subsection{Log eksekusi}
+Seluruh job dikirim ke \texttt{ibm\_fez}. Usage pada baris uji tercatat 0 di
+berkas log karena bug pembacaan di skrip saat itu; nilai sebenarnya 2 detik
+(metrik IBM, \texttt{qpu\_charge\_time\_seconds}). Rep 1 dipulihkan dengan
+\texttt{--recover}; waktu kirim adalah waktu pembuatan job di IBM.
+
+\input{sections/gen_log}
+
+\subsection{Counts mentah (konvensi modul, $q_0$ di kiri)}
+Counts per repetisi G1--G8; berkas asli \texttt{data/rep1..5.json} dan
+\texttt{data/p2rep1..5.json}.
+
+\input{sections/gen_counts}
+
+\subsection{Kode}
+Berkas yang dipakai: \texttt{grover\_lib.py}, \texttt{01\_simulasi.py},
+\texttt{02\_analitik\_check.py}, \texttt{03\_eksekusi\_ibm.py},
+\texttt{04\_analisis.py}, \texttt{05\_analisis\_p2.py}, \texttt{06\_gambar.py},
+\texttt{07\_tabel\_tex.py}. Berikut pustaka rangkaian; kerangka oracle dan
+diffuser diadaptasi dari Bagian 5.3 modul \cite{modulF}.
+
+\CodeFile{../grover_lib.py}

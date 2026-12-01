@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Peluang sukses per rangkaian (rata-rata 5 repetisi, 4000 shot). SE $=SD/\sqrt{5}$; $\sigma_{\text{shot}}=\sqrt{P(1-P)/N_{\text{shot}}}$; TVD terhadap simulasi ideal.}
+\label{tab:ringkasan}
+\footnotesize
+\begin{tabular}{@{}lcclcccccccl@{}}
+\toprule
+Kode & $N$ & Target & $k$ & Ideal & $\bar P$ & SD & SE & $\sigma_{\text{shot}}$ & TVD & Acak / Klasik & Kesimpulan \\
+\midrule
+G1 & 4 & 00 & 1 & 1,000 & 0,941 & 0,011 & 0,005 & 0,004 & 0,059 & 0,250 / 0,500 & melampaui klasik \\
+G2 & 4 & 01 & 1 & 1,000 & 0,924 & 0,013 & 0,006 & 0,004 & 0,076 & 0,250 / 0,500 & melampaui klasik \\
+G3 & 4 & 10 & 1 & 1,000 & 0,931 & 0,013 & 0,006 & 0,004 & 0,069 & 0,250 / 0,500 & melampaui klasik \\
+G4 & 4 & 11 & 1 & 1,000 & 0,919 & 0,015 & 0,007 & 0,004 & 0,081 & 0,250 / 0,500 & melampaui klasik \\
+G5 & 8 & 111 & 1 & 0,781 & 0,591 & 0,054 & 0,024 & 0,008 & 0,190 & 0,125 / 0,250 & melampaui klasik \\
+G6 & 8 & 111 & 2 & 0,945 & 0,685 & 0,010 & 0,004 & 0,007 & 0,260 & 0,125 / 0,375 & melampaui klasik \\
+G7 & 8 & 010 & 1 & 0,781 & 0,622 & 0,008 & 0,003 & 0,008 & 0,159 & 0,125 / 0,250 & melampaui klasik \\
+G8 & 8 & 010 & 2 & 0,945 & 0,683 & 0,009 & 0,004 & 0,007 & 0,262 & 0,125 / 0,375 & melampaui klasik \\
+\bottomrule
+\end{tabular}
+\end{table}

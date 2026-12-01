@@ -1,0 +1,19 @@
+\section{Pendahuluan}
+
+Algoritma Grover mencari satu item bertanda di antara $N$ item tak terstruktur
+dengan sekitar $(\pi/4)\sqrt{N}$ query, sedangkan pencarian klasik memerlukan
+$\Theta(N)$ pemeriksaan \cite{grover1996,grover1997,nielsen}. Keunggulan ini
+bersifat kuadratik dan diukur dalam \emph{jumlah query}, bukan waktu. Untuk $N$
+kecil ($4$ dan $8$) keunggulan tersebut belum bermakna praktis, sehingga
+pertanyaan yang diuji bersifat konkret:
+\begin{enumerate}
+  \item apakah QPU menemukan target lebih sering daripada strategi klasik
+        dengan jumlah query yang sama, dan
+  \item bagaimana keandalan berubah ketika jumlah qubit dan iterasi bertambah
+        ($N=4$, $k=1$ dibanding $N=8$, $k=1,2$)?
+\end{enumerate}
+
+Eksperimen memakai delapan rangkaian (G1--G8) yang dijalankan sebanyak lima
+repetisi pada QPU IBM melalui Open Plan \cite{modulF}. Hasilnya dibandingkan
+dengan simulasi ideal dan dua garis acuan: tebakan acak $1/N$ dan strategi
+klasik terbaik $(k+1)/N$. Backend dan tanggal eksekusi: \ISI{backend, tanggal}.

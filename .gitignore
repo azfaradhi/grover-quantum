@@ -1,0 +1,38 @@
+# virtual environment
+quantum/
+.venv/
+venv/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# rahasia: token / API key IBM tidak boleh masuk repo
+.env
+.env.*
+*apikey*
+*api_key*
+qiskit-ibm.json
+
+# hasil uji pipeline (bukan data eksperimen) dan job coba-coba dari notebook
+data_fake/
+*_FAKE*
+notebook/data_baru/
+
+# berkas bantu LaTeX (docs/main.pdf tetap disimpan)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# lain-lain
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store

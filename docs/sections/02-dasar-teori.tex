@@ -1,0 +1,73 @@
+\section{Dasar Teori}
+
+\subsection{Operator Grover}
+Misalkan $\ket{s}=H^{\otimes n}\ket{0\cdots0}=N^{-1/2}\sum_x\ket{x}$, oracle
+$R_1=I-2\ket{w}\bra{w}$ dan diffuser $R_2=2\ket{s}\bra{s}-I$. Satu iterasi
+adalah $G=R_2R_1$ (satu query). Rangkaian diffuser H--X--CZ$(\ldots)$--X--H
+menghasilkan $-R_2$; tanda minus adalah fase global sehingga tidak memengaruhi
+hasil pengukuran (diverifikasi numerik oleh \texttt{02\_analitik\_check.py}).
+
+\subsection{Penurunan Analitik}
+
+\paragraph{(A1) $N=4$, target $11$.}
+Pada basis $(00,01,10,11)$ dengan konvensi modul, $\ket{s}=\tfrac12(1,1,1,1)^T$,
+$R_1=\mathrm{diag}(1,1,1,-1)$, dan $R_2=\tfrac12J-I$ dengan $J$ matriks
+semua-satu:
+\begin{equation*}
+R_2=\frac12\begin{pmatrix}-1&1&1&1\\1&-1&1&1\\1&1&-1&1\\1&1&1&-1\end{pmatrix}.
+\end{equation*}
+Maka $R_1\ket{s}=\tfrac12(1,1,1,-1)^T$ dan $\braket{s}{R_1 s}=\tfrac12$, sehingga
+\begin{equation*}
+R_2R_1\ket{s}=2\ket{s}\braket{s}{R_1 s}-R_1\ket{s}=\ket{s}-R_1\ket{s}=(0,0,0,1)^T=\ket{11}.
+\end{equation*}
+Hasilnya tepat, bahkan tanpa fase global.
+
+\paragraph{(A2) Oracle.}
+Misalkan $Z_C=I-2\ket{1\cdots1}\bra{1\cdots1}$ (CZ atau CCZ) dan
+$X_Z=\bigotimes_{i:\,w_i=0}X_i$. Karena $X_Z\ket{w}=\ket{1\cdots1}$ dan $X_Z^2=I$,
+\begin{equation*}
+X_ZZ_CX_Z=I-2X_Z\ket{1\cdots1}\bra{1\cdots1}X_Z=I-2\ket{w}\bra{w}=R_1.
+\end{equation*}
+Untuk target $01$ ($q_0=0$, $q_1=1$) gerbang X dipasang pada $q_0$; target
+$10$ pada $q_1$; target $00$ pada $q_0$ dan $q_1$; target $11$ tanpa X; target
+$010$ pada $q_0$ dan $q_2$ lalu CCZ. Operator rangkaian sama persis dengan $R_1$
+untuk $00,01,10,11,010,111$.
+
+\paragraph{(A3) Peluang sukses.}
+Dinamika berlangsung pada bidang yang direntang $\ket{w}$ dan
+$\ket{w^\perp}=(N-1)^{-1/2}\sum_{x\neq w}\ket{x}$, dengan
+$\ket{s}=\sin\theta_0\ket{w}+\cos\theta_0\ket{w^\perp}$ dan
+$\sin\theta_0=1/\sqrt N$. $R_1$ adalah pencerminan terhadap sumbu
+$\ket{w^\perp}$ dan $R_2$ pencerminan terhadap $\ket{s}$. Dua pencerminan
+berurutan adalah rotasi sebesar dua kali sudut antar sumbunya; sudut dari
+$\ket{w^\perp}$ ke $\ket{s}$ adalah $\theta_0$, sehingga $G$ memutar $2\theta_0$
+ke arah $\ket{w}$. Setelah $k$ iterasi sudut dari $\ket{w^\perp}$ adalah
+$(2k+1)\theta_0$ dan
+\begin{equation}
+P(k)=\sin^2\!\big((2k+1)\theta_0\big),\qquad \theta_0=\arcsin\frac1{\sqrt N}.
+\label{eq:pk}
+\end{equation}
+Optimum dicapai saat $(2k+1)\theta_0\approx\pi/2$, yaitu $k\approx\tfrac{\pi}{4}\sqrt N$.
+
+\begin{table}[H]
+  \centering
+  \caption{Peluang sukses ideal $P(k)$ dari Persamaan~\ref{eq:pk}.}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+    \midrule
+    $N=4$ ($\theta_0=30^\circ$) & 0,25 & 1 & 0,25 & 0,25 & 1 \\
+    $N=8$ ($\theta_0\approx20{,}70^\circ$) & 0,125 & 0,781 & 0,945 & 0,330 & 0,012 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Nilai ini cocok dengan simulasi Statevector (selisih $<10^{-9}$).
+
+\subsection{Garis Acuan Klasik}
+Periksa $k$ item berbeda dengan oracle. Dengan peluang $k/N$ target ditemukan;
+bila tidak (peluang $(N-k)/N$), tebak satu dari $N-k$ item sisa dengan peluang
+benar $1/(N-k)$. Total
+\begin{equation}
+P_{\text{klasik}}=\frac kN+\frac{N-k}{N}\cdot\frac1{N-k}=\frac{k+1}N .
+\end{equation}
+Tebakan acak tanpa query memberi $1/N$. \ISI{argumen optimalitas strategi klasik, ditulis kelompok dengan kata sendiri}

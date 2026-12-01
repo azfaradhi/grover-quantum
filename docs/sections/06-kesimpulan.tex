@@ -1,0 +1,33 @@
+\section{Kesimpulan}
+
+Algoritma Grover untuk $N=4$ dan $N=8$ berhasil dijalankan pada QPU IBM
+\texttt{ibm\_fez} dengan lima repetisi $\times$ 4000 shot dan pemakaian jatah
+92 dari 600 detik. Temuan utama:
+\begin{enumerate}
+  \item Seluruh konfigurasi G1--G8 menemukan target lebih sering daripada strategi
+        klasik dengan jumlah query yang sama (selisih $>2\,SE$): $\approx0{,}92$--$0{,}94$
+        untuk $N=4$ dan $0{,}59$--$0{,}69$ untuk $N=8$. Kesimpulan ini dalam jumlah
+        query, bukan waktu, dan tidak menunjukkan keunggulan kuantum praktis
+        untuk $N\le8$.
+  \item Hasil $N=8$ jauh di bawah ideal ($0{,}781$ dan $0{,}945$). Penurunan sejalan
+        dengan jumlah CZ pasca-transpilasi (2 untuk $N=4$; 24 dan 48 untuk $N=8$);
+        pada pemindaian $k$, faktor reduksi turun dari 0,86 ke 0,51 ketika CZ naik
+        dari 24 ke 96, setara galat efektif sekitar 0,7\% per CZ.
+  \item Galat CZ dan pembacaan pada data kalibrasi hanya menjelaskan sekitar
+        30--55\% dari kehilangan pada $N=8$. Sisanya tidak dapat diatribusikan
+        pada sumber tertentu dengan data yang ada.
+  \item Target 010 dan 111 tidak berbeda secara signifikan. Keunggulan $k=2$ atas
+        $k=1$ pada $N=8$ muncul pada G5--G8 tetapi tidak pada P2, karena hasil $k=1$
+        pada qubit 141--143 berpindah antara dua tingkat ($\approx0{,}56$ dan
+        $\approx0{,}69$) dalam hitungan menit tanpa perubahan pada kalibrasi
+        yang tercatat.
+  \item Pemindaian $k$ mengikuti bentuk ideal secara kualitatif (naik lalu turun)
+        dengan puncak lebih rendah ($\approx0{,}69$) dan nilai $k=4$ yang
+        terseret ke arah distribusi seragam.
+\end{enumerate}
+
+\paragraph{Keterbatasan.} Seluruh data berasal dari satu backend dalam satu sesi
+sekitar 15 menit; variasi antar-hari dan antar-backend tidak diuji.
+Transpilasi tidak sepenuhnya identik antar eksekusi (layout tersimpan tidak
+mereproduksi hasil job uji; rep 1 P2 memakai transpilasi bebas). Penyebab
+fluktuasi pada G5 tidak dapat ditentukan dari data.

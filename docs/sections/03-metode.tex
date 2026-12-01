@@ -1,0 +1,79 @@
+\section{Metode Eksperimen}
+
+\subsection{Rangkaian}
+Delapan rangkaian inti mengikuti Tabel~\ref{tab:rangkaian}. Satu job per repetisi
+berisi G1--G8, lima repetisi, dengan jumlah shot dan backend yang sama. Oracle
+target dibangun dari gerbang X pada qubit ber-bit 0, lalu CZ (2 qubit) atau CCZ
+(3 qubit), lalu X lagi; diffuser berbentuk H--X--CZ/CCZ--X--H. Kerangka kode
+oracle dan diffuser diadaptasi dari Bagian 5.3 modul \cite{modulF}.
+
+\begin{table}[H]
+  \centering
+  \caption{Rangkaian eksperimen inti dan peluang sukses ideal.}
+  \label{tab:rangkaian}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Kode} & $N$ & \textbf{Target} & $k$ & $P$ ideal \\
+    \midrule
+    G1--G4 & 4 & 00, 01, 10, 11 & 1 & 1 \\
+    G5, G6 & 8 & 111 & 1, 2 & 0,781 / 0,945 \\
+    G7, G8 & 8 & 010 & 1, 2 & 0,781 / 0,945 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Sebagai pengayaan dikerjakan \textbf{P2}: pemindaian $k=0,\ldots,4$ untuk $N=8$
+dengan target 111 (rangkaian P2$k$0--P2$k$4), lima repetisi dengan shot yang sama.
+
+\subsection{Urutan Qubit}
+Modul menulis bitstring dengan $q_0$ di kiri, sedangkan Qiskit memakai
+little-endian ($q_{n-1}\ldots q_0$). Seluruh hasil Qiskit dipetakan lewat
+\texttt{to\_module} sebelum dihitung, dan diuji dengan target asimetris
+($01$, $10$, $010$).
+
+\subsection{Simulasi dan Eksekusi}
+Simulasi ideal memakai Qiskit \texttt{Statevector} (\texttt{01\_simulasi.py}) dan
+cocok dengan rumus analitik dengan selisih $<10^{-9}$. Eksekusi dilakukan pada
+QPU IBM \textbf{ibm\_fez} (156 qubit, Open Plan) pada 24 November 2026, memakai
+\texttt{qiskit} 2.6.2 dan \texttt{qiskit-ibm-runtime} 0.52.1 \cite{qiskit}
+dengan \texttt{SamplerV2}. Transpilasi memakai
+\texttt{generate\_preset\_pass\_manager} dengan \texttt{optimization\_level=1} dan
+\texttt{seed\_transpiler=1234}. Gerbang CCZ tidak native sehingga diuraikan
+transpiler menjadi CZ dan gerbang 1-qubit (basis \texttt{cz}, \texttt{rz},
+\texttt{sx}, \texttt{x}).
+
+\paragraph{Pemilihan shot.} Job uji (G1 dan G5, 200 shot) memakai 2 detik QPU.
+Satu repetisi G1--G8 dengan 4000 shot kemudian memakai 11 detik, dan satu
+repetisi P2 memakai 7 detik. Dengan jatah Open Plan 600 detik, 4000 shot
+dipilih karena $\sigma_{\text{shot}}\le 0{,}008$ sudah jauh di bawah selisih yang
+ingin dibedakan, sementara total pemakaian tetap kecil:
+$2+5\times11+5\times7=92$ detik (15\% jatah).
+
+\paragraph{Layout.} Layout dari job uji disimpan di \texttt{config.json} dan
+dipakai ulang oleh seluruh repetisi, sehingga G1--G8 pada rep 1--5 identik
+(Tabel~\ref{tab:transpilasi}). Layout tersimpan itu ternyata tidak mereproduksi
+transpilasi job uji secara persis (G5: 21 CZ pada job uji, 24 CZ pada rep 1--5).
+Pada P2, layout rangkaian P2 baru tersimpan setelah rep 1, sehingga rep 1 memakai
+transpilasi bebas (k=1: 21 CZ) sedangkan rep 2--5 memakai layout terkunci (k=1:
+24 CZ). Hal ini dibahas pada Bagian~\ref{sec:analisis}.
+
+\paragraph{Pemulihan rep 1.} Eksekusi rep 1 terhenti sebelum hasilnya tersimpan,
+padahal job sudah terkirim dan selesai di IBM (job \texttt{dc2gkn5s2omc738bv4gg}).
+Hasilnya diambil dari job tersebut dengan opsi \texttt{--recover} (tanpa
+mengirim ulang, tanpa memakai jatah tambahan). Rangkaian hasil transpilasi yang
+tersimpan dicocokkan dengan rangkaian yang dikirim ke IBM: jumlah gerbang dan
+kedalaman identik untuk kedelapan rangkaian.
+
+\subsection{Analisis}
+Per repetisi $P=\text{counts}/\text{shot}$ setelah pemetaan; rata-rata $\bar P$,
+simpangan baku $SD$ (ddof=1) dan $SE=SD/\sqrt5$ dihitung antar repetisi.
+Galat statistik shot $\sigma_{\text{shot}}=\sqrt{P(1-P)/N_{\text{shot}}}$
+dibandingkan dengan $SD$ antar repetisi. Jarak antara distribusi eksperimen
+rata-rata $p$ dan simulasi $q$ diukur dengan
+$\mathrm{TVD}(p,q)=\tfrac12\sum_b|p_b-q_b|$. Klaim terhadap garis acuan hanya
+dibuat bila selisih $>2\,SE$. Estimasi kasar dari kalibrasi:
+$P_{\text{ideal}}\prod(1-\epsilon_{2q})\prod(1-\epsilon_{\text{readout}})$.
+Untuk P2 dipakai tambahan model sederhana
+$P=\lambda P_{\text{ideal}}+(1-\lambda)/N$ dengan $\lambda=A(1-\epsilon)^{n_{CZ}}$,
+sebuah asumsi depolarisasi global yang hanya dipakai untuk membandingkan skala.
+Seluruh tabel dihasilkan langsung dari berkas data oleh \texttt{07\_tabel\_tex.py}.
